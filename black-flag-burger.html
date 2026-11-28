@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Black Flag Burger – Nossa bandeira é o sabor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--panel:#171513;--line:#3a2a20;--text:#f3ece4;--muted:#b3a698;--accent:#f0661f;--accent-ink:#1a0c04;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"],:root:not([data-theme="light"]){color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0d0d;--panel:#171513;--text:#f3ece4}}
+:root[data-theme="dark"]{--bg:#0d0d0d}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Barlow,system-ui,sans-serif;font-size:17px;line-height:1.5}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;margin:0;line-height:1.05}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.hero{padding:56px 0 48px;border-bottom:2px solid var(--accent)}
+.hero h1{font-size:clamp(3rem,13vw,7.5rem);font-weight:700;letter-spacing:.01em}
+.hero h1 span{display:block;color:var(--accent)}
+.hero p{max-width:34ch;color:var(--muted);font-size:1.15rem;margin:18px 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;font-family:Oswald,sans-serif;text-transform:uppercase;font-weight:600;letter-spacing:.06em;padding:13px 24px;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);text-decoration:none;cursor:pointer;font-size:1rem}
+.btn.ghost{background:transparent;color:var(--text)}
+section{padding:52px 0}
+h2{font-size:clamp(2rem,6vw,3rem);margin-bottom:6px}
+.sub{color:var(--muted);margin:0 0 28px}
+.group{margin-top:34px}
+.group h3{font-size:1.4rem;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:6px}
+.group .note{color:var(--muted);font-size:.95rem;margin:0 0 10px}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.item h4{margin:0;font-family:Oswald,sans-serif;font-size:1.35rem;text-transform:uppercase;font-weight:600}
+.item p{margin:2px 0 0;color:var(--muted);font-size:.95rem;grid-column:1}
+.price{font-family:Oswald,sans-serif;font-size:1.4rem;font-weight:600;text-align:right}
+.qty{grid-column:2;grid-row:2;display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.qty button{width:38px;height:38px;border:2px solid var(--accent);background:transparent;color:var(--text);font-size:1.3rem;cursor:pointer;line-height:1}
+.qty button:hover{background:var(--accent);color:var(--accent-ink)}
+.qty output{min-width:1.5ch;text-align:center;font-weight:600}
+.order{background:var(--panel);border-top:2px solid var(--accent)}
+.order ul{list-style:none;margin:0 0 18px;padding:0}
+.order li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.empty{color:var(--muted)}
+.total{display:flex;justify-content:space-between;font-family:Oswald,sans-serif;font-size:1.6rem;margin-bottom:18px}
+label{display:block;font-weight:600;margin:0 0 6px}
+input[type=text],textarea{width:100%;background:var(--bg);color:var(--text);border:2px solid var(--line);padding:11px;font:inherit;margin-bottom:14px}
+.mode{display:flex;gap:18px;margin-bottom:16px;flex-wrap:wrap}
+.mode label{display:flex;align-items:center;gap:8px;margin:0;font-weight:500}
+.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+footer{padding:36px 0 48px;color:var(--muted);border-top:1px solid var(--line);font-size:.95rem}
+footer a{color:var(--text)}
+@media (min-width:760px){.cols{columns:2;column-gap:48px}.cols .item{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Black Flag <span>Burger</span></h1>
+    <p>Nossa bandeira é o sabor. Hambúrgueres artesanais, com delivery e retirada.</p>
+    <div class="btns">
+      <a class="btn" href="#pedido">Montar meu pedido</a>
+      <a class="btn ghost" href="#cardapio">Ver cardápio</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="cardapio">
+  <div class="wrap">
+    <h2>Cardápio</h2>
+    <p class="sub">Escolha seus hambúrgueres e some tudo no pedido logo abaixo.</p>
+    <div id="menu"></div>
+  </div>
+</section>
+
+<section id="pedido" class="order">
+  <div class="wrap">
+    <h2>Seu pedido</h2>
+    <p class="sub">Confira e envie direto para o WhatsApp da hamburgueria.</p>
+    <ul id="cart"></ul>
+    <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+    <div class="mode" role="radiogroup" aria-label="Forma de receber">
+      <label><input type="radio" name="mode" value="Retirada" checked> Retirada</label>
+      <label><input type="radio" name="mode" value="Delivery"> Delivery</label>
+    </div>
+    <label for="name">Seu nome</label>
+    <input id="name" type="text" autocomplete="name">
+    <div id="addrBox" hidden>
+      <label for="addr">Endereço de entrega</label>
+      <input id="addr" type="text" autocomplete="street-address" placeholder="Rua, número e bairro">
+      <div class="mode" role="radiogroup" aria-label="Tipo de moradia">
+        <label><input type="radio" name="home" value="casa" checked> Casa</label>
+        <label><input type="radio" name="home" value="apto"> Apartamento / condomínio</label>
+      </div>
+      <div id="condoBox" hidden>
+        <label for="cond">Nome do condomínio</label>
+        <input id="cond" type="text">
+        <label for="bloco">Bloco / torre</label>
+        <input id="bloco" type="text">
+        <label for="apto">Número do apartamento</label>
+        <input id="apto" type="text">
+        <label for="ref">Instruções para a portaria (retirar na portaria, interfone...)</label>
+        <input id="ref" type="text">
+      </div>
+    </div>
+    <label for="obs">Observações (tirar cebola, ponto da carne...)</label>
+    <textarea id="obs" rows="2"></textarea>
+    <a id="send" class="btn" href="#" aria-disabled="true" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>Black Flag Burger</strong> – Rua Freguesia da Cachoeirinha (veja o endereço completo no perfil).<br>
+    <a href="https://www.instagram.com/blackflagburger_/" target="_blank" rel="noopener">@blackflagburger_ no Instagram</a>
+  </div>
+</footer>
+
+<script>
+// Troque pelo número real com DDI + DDD (ex.: 5511999999999)
+var WHATSAPP = "5511999999999";
+var MENU = [
+ {g:"Smash 80g", n:"Smash 80g – a partir de R$ 14", items:[
+  ["Black Bart",14,"Smash 80g, queijo prato, maionese verde e pão brioche."],
+  ["Edward Kenway",16,"Smash 80g, queijo prato, maionese verde, alface, tomate e pão brioche."],
+  ["Davy Jones",16,"Smash 80g, queijo prato, onion rings, barbecue, maionese branca e pão brioche."],
+  ["Barba Negra",16,"Smash 80g, queijo prato, bacon, maionese verde e pão brioche."]]},
+ {g:"Linguiça", n:"", items:[
+  ["Capitão Morgan",15,"Linguiça toscana, queijo prato, maionese verde, alface, tomate e pão brioche."]]},
+ {g:"130 gramas", n:"", items:[
+  ["Fortuna Real",25,"130 g, queijo prato, maionese verde, bacon e pão brioche."],
+  ["Gralha",25,"130 g, queijo prato, maionese verde, alface, tomate e pão brioche."],
+  ["Pérola Negra",26,"130 g, queijo prato, onion rings, maionese branca e pão brioche."],
+  ["Satisfação",22,"130 g, queijo prato, maionese verde e pão brioche."],
+  ["Vingança da Rainha Anne",28,"130 g, queijo prato, bacon, maionese verde, alface, tomate e pão brioche."]]}
+];
+var qty = {};
+var fmt = function(v){return "R$ " + v.toFixed(2).replace(".", ",")};
+var menuEl = document.getElementById("menu");
+MENU.forEach(function(grp){
+  var d = document.createElement("div"); d.className = "group";
+  var h = '<h3>' + grp.g + '</h3><div class="cols">';
+  grp.items.forEach(function(it){
+    h += '<div class="item"><h4>' + it[0] + '</h4><div class="price">' + fmt(it[1]) + '</div><p>' + it[2] + '</p>' +
+      '<div class="qty"><button type="button" aria-label="Tirar um ' + it[0] + '" data-n="' + it[0] + '" data-d="-1">−</button>' +
+      '<output data-o="' + it[0] + '">0</output>' +
+      '<button type="button" aria-label="Adicionar um ' + it[0] + '" data-n="' + it[0] + '" data-d="1">+</button></div></div>';
+  });
+  d.innerHTML = h + '</div>'; menuEl.appendChild(d);
+});
+var prices = {};
+MENU.forEach(function(g){g.items.forEach(function(i){prices[i[0]] = i[1]})});
+
+menuEl.addEventListener("click", function(e){
+  var b = e.target.closest("button[data-n]"); if(!b) return;
+  var n = b.dataset.n; qty[n] = Math.max(0, (qty[n]||0) + Number(b.dataset.d));
+  menuEl.querySelector('[data-o="' + n + '"]').textContent = qty[n];
+  render();
+});
+document.querySelectorAll('input[name=mode],input[name=home]').forEach(function(r){r.addEventListener("change", render)});
+["name","addr","obs","cond","bloco","apto","ref"].forEach(function(id){document.getElementById(id).addEventListener("input", render)});
+
+function render(){
+  var cart = document.getElementById("cart"), total = 0, lines = [];
+  var html = "";
+  Object.keys(qty).forEach(function(n){
+    if(qty[n] > 0){
+      var s = qty[n] * prices[n]; total += s;
+      html += '<li><span>' + qty[n] + '× ' + n + '</span><span>' + fmt(s) + '</span></li>';
+      lines.push(qty[n] + "x " + n + " (" + fmt(s) + ")");
+    }
+  });
+  cart.innerHTML = html || '<li class="empty">Nenhum item ainda. Escolha no cardápio acima.</li>';
+  document.getElementById("total").textContent = fmt(total);
+  var mode = document.querySelector('input[name=mode]:checked').value;
+  var home = document.querySelector('input[name=home]:checked').value;
+  document.getElementById("addrBox").hidden = mode !== "Delivery";
+  document.getElementById("condoBox").hidden = mode !== "Delivery" || home !== "apto";
+  var name = document.getElementById("name").value.trim();
+  var addr = document.getElementById("addr").value.trim();
+  var extra = "";
+  if(mode === "Delivery" && home === "apto"){
+    var v = function(id){return document.getElementById(id).value.trim()};
+    extra = "\nApartamento/condomínio" + (v("cond") ? "\nCondomínio: " + v("cond") : "") + (v("bloco") ? "\nBloco/torre: " + v("bloco") : "") + (v("apto") ? "\nApto: " + v("apto") : "") + (v("ref") ? "\nPortaria: " + v("ref") : "");
+  }
+  var obs = document.getElementById("obs").value.trim();
+  var send = document.getElementById("send");
+  var ok = lines.length > 0;
+  send.setAttribute("aria-disabled", ok ? "false" : "true");
+  if(ok){
+    var msg = "Olá, Black Flag! Quero fazer um pedido:\n" + lines.join("\n") + "\nTotal: " + fmt(total) +
+      "\n" + mode + (mode === "Delivery" && addr ? ": " + addr : "") + extra + (name ? "\nNome: " + name : "") + (obs ? "\nObs.: " + obs : "");
+    send.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+  } else { send.href = "#" }
+}
+render();
+</script>
+</body>
+</html>
